@@ -1,0 +1,58 @@
+body {
+    background-color: #f4f1ea;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+main.container {
+    max-width: 900px;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+h1 {
+    font-weight: bold;
+    color: #3b2f2f;
+}
+
+.subtitle {
+    color: #6c5f5b;
+    margin-bottom: 1.5rem;
+}
+
+.search-card,
+.quote-card {
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.search-card {
+    height: 100%;
+}
+
+.quote-card blockquote {
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+.authorLink {
+    color: #8b4513;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.authorLink:hover {
+    text-decoration: underline;
+}
+
+.author-portrait {
+    max-width: 200px;
+    max-height: 250px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+footer {
+    color: #6c5f5b;
+    font-size: 0.9rem;
+    text-align: center;
+}

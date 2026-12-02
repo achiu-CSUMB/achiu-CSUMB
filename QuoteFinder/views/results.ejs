@@ -1,0 +1,56 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+<main class="container">
+
+    <h1>Quote Finder</h1>
+    <p class="subtitle">
+        <%= searchLabel %> &middot; <%= quotes.length %> quote(s) found
+        &middot; <a href="/">New search</a>
+    </p>
+
+    <% if (quotes.length == 0) { %>
+        <p>No quotes matched your search.</p>
+    <% } %>
+
+    <% for (let q of quotes) { %>
+        <div class="card quote-card mb-3">
+            <div class="card-body">
+                <blockquote class="mb-2">"<%= q.quote %>"</blockquote>
+                <div class="d-flex justify-content-between flex-wrap">
+                    <span>
+                        &mdash; <a href="#" class="authorLink" id="<%= q.authorId %>"><%= q.firstName %> <%= q.lastName %></a>
+                    </span>
+                    <span class="text-muted small">
+                        <%= q.category %> &middot; <%= q.likes %> likes
+                    </span>
+                </div>
+            </div>
+        </div>
+    <% } %>
+
+    <!-- Modal -->
+    <div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="authorModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="authorModalLabel">Author Information</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="authorInfo"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include("partials/footer.ejs") %>
+</main>
+
+<script src="/js/scripts.js"></script>
+</body>
+
+</html>
